@@ -1,0 +1,26 @@
+repos:
+- repo: git://github.com/pre-commit/mirrors-yapf
+  sha: v0.24.0
+  hooks:
+  - id: yapf
+    language: system
+
+- repo: local
+  hooks:
+  - id: prospector
+    language: system
+    types: [file, python]
+    name: prospector
+    description: "This hook runs Prospector: https://github.com/landscapeio/prospector"
+    entry: prospector
+  - id: travis-linter
+    name: travis
+    entry: travis lint
+    files: .travis.yml
+    language: ruby
+    additional_dependencies: ['travis']
+  - id: version-updater
+    name: version
+    language: system
+    entry: python ops/update_version.py
+    always_run: true
